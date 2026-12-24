@@ -185,7 +185,13 @@ This application was not deployed to a public server. The recommended free hosti
 
 ## Screenshots
 
-![Gadget Hub](docs/screenshots/app.png)
+Partner online – local catalogue and products received from https://silver.coffeedev.dev:
+
+![Partner online](docs/screenshots/app.png)
+
+Partner not available – the local catalogue keeps working:
+
+![Partner unavailable](docs/screenshots/partner-unavailable.png)
 
 ## Technologies
 
