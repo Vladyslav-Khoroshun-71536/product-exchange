@@ -1,0 +1,29 @@
+### List local products
+GET http://localhost:8080/api/products
+
+### Get one product
+GET http://localhost:8080/api/products/1
+
+### Create a product
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name":"Wireless mouse","description":"Silent clicks, 2.4 GHz","price":89.90}
+
+### Validation error
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name":"","price":-5}
+
+### Update a product
+PUT http://localhost:8080/api/products/1
+Content-Type: application/json
+
+{"name":"Mechanical keyboard","description":"75% layout, brown switches","price":329.00}
+
+### Delete a product
+DELETE http://localhost:8080/api/products/1
+
+### Partner products fetched by this backend
+GET http://localhost:8080/api/external/products

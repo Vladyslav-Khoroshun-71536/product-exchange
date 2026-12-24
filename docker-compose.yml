@@ -1,0 +1,14 @@
+services:
+  product-exchange:
+    build: .
+    container_name: product-exchange
+    ports:
+      - "${APP_PORT:-8083}:8080"
+    environment:
+      PARTNER_API_URL: ${PARTNER_API_URL:-}
+    volumes:
+      - exchange_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  exchange_data:
