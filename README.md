@@ -9,7 +9,7 @@ Gadget Hub is a catalogue of tech gadgets. It manages its own products in its ow
 | | |
 |---|---|
 | Student | **71536** – Vladyslav Khoroshun ([Vladyslav-Khoroshun-71536](https://github.com/Vladyslav-Khoroshun-71536)) |
-| This application | **https://REPLACE-WITH-THIS-APP-URL** |
+| This application | Not deployed publicly, runs locally (see [Deployment](#deployment)) |
 | This repository | https://github.com/Vladyslav-Khoroshun-71536/product-exchange |
 | Partner student | **73705** – Mykhailo Liebiediev ([Wonkiest29](https://github.com/Wonkiest29)) |
 | Partner application | **https://silver.coffeedev.dev** |
@@ -168,6 +168,20 @@ docker compose up -d --build
 ```
 
 The application listens on port `8083` (change `APP_PORT` in `.env`).
+
+## Deployment
+
+| Application | Status |
+|---|---|
+| Partner application (73705) | Deployed on the partner's own server: https://silver.coffeedev.dev |
+| This application (71536) | Not deployed publicly |
+
+This application was not deployed to a public server. The recommended free hosting (Supabase free tier) pauses inactive projects, so the application would most likely be offline by the time it is reviewed. Instead of paying for a separate server for a short assignment, the integration is demonstrated with this repository:
+
+- the application runs locally with `.\gradlew.bat bootRun` and calls the deployed partner application at https://silver.coffeedev.dev;
+- the screenshot below shows the local catalogue and the partner catalogue received from the partner's REST API;
+- the tests (`HttpPartnerClientTest`, `PartnerServiceTest`) check the HTTP call to the partner and the behaviour when the partner is unavailable;
+- the application is ready to deploy with `docker compose up -d --build` (see [Docker](#docker)) and needs only the `PARTNER_API_URL` variable.
 
 ## Screenshots
 
